@@ -1,0 +1,46 @@
+DROP TABLE IF EXISTS follows;
+DROP TABLE IF EXISTS tweets;
+DROP TABLE IF EXISTS users;
+
+CREATE TABLE users (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  name VARCHAR(100) NOT NULL,
+  username VARCHAR(100) UNIQUE NOT NULL, 
+  password VARCHAR(100) NOT NULL,
+  email VARCHAR(100),
+  phone VARCHAR(20),
+  gender VARCHAR(20),
+  picture VARCHAR(255),
+  role VARCHAR(20) DEFAULT 'registered'
+);
+
+-- Seed default administrator
+INSERT INTO users (name, username, password, email, phone, gender, picture, role)
+VALUES ('Administrator', 'admin', 'Admin123!', 'admin@upf.edu', '600000000', 'other', 'upf.png', 'administrator');
+
+
+CREATE TABLE follows (
+  uid INTEGER NOT NULL,
+  fid INTEGER NOT NULL,
+  PRIMARY KEY (uid, fid),
+  FOREIGN KEY (fid) REFERENCES users (id) ON DELETE CASCADE,
+  FOREIGN KEY (uid) REFERENCES users (id) ON DELETE CASCADE
+);
+
+CREATE TABLE tweets (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  uid INTEGER,
+  postdatetime TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  content VARCHAR(140),
+  pid INTEGER, -- Para respuestas (opcional)
+  FOREIGN KEY (uid) REFERENCES users (id) ON DELETE CASCADE,
+  FOREIGN KEY (pid) REFERENCES tweets (id) ON DELETE CASCADE
+);
+
+CREATE TABLE likes (
+  uid INTEGER NOT NULL,
+  tid INTEGER NOT NULL,
+  PRIMARY KEY (uid, tid),
+  FOREIGN KEY (uid) REFERENCES users(id) ON DELETE CASCADE,
+  FOREIGN KEY (tid) REFERENCES tweets(id) ON DELETE CASCADE
+);
