@@ -1,6 +1,6 @@
 # U — Microblogging Web Application
 
-U is a microblogging web application inspired by Twitter, developed as a collaborative final project for the Software Engineering for Web Applications course at Universitat Pompeu Fabra (UPF).
+U is a microblogging web application inspired by Twitter, developed as a collaborative project.
 
 The project integrates a browser-based interface, a Java backend and a relational database, providing a platform where users can publish posts, interact with other users and manage their profiles.
 
@@ -80,14 +80,14 @@ mvn clean package
 
 The packaged application is generated at `target/lab1.war`.
 
-These instructions reflect the original project documentation; the application has not been independently built or run for this portfolio.
+These instructions reflect the original project documentation.
 
 ## Project documentation
 
 The [original final report](docs/project-report.pdf) (in Catalan) documents the system requirements, architectural design, UML diagrams, database design and implementation.
 
-## Academic context
+## Context
 
-This repository presents the original group coursework as a software engineering portfolio project. The original source code, assets, database initialization script and final report are preserved. Generated build artifacts, machine-specific metadata and the populated database dump are omitted.
+Generated build artifacts, machine-specific metadata and the populated database dump are omitted.
 
-The implementation is intended for educational use in a local environment. The original database initializer contains a demo administrator account, and the original authentication implementation stores passwords without secure hashing. Do not enter real credentials or deploy the application publicly as-is.
+The original database initializer contains a demo administrator account, and the original authentication implementation stores passwords without secure hashing. Do not enter real credentials or deploy the application publicly as-is.
